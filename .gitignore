@@ -1,0 +1,22 @@
+# Afhankelijkheden en builds
+node_modules/
+dist/
+.venv/
+__pycache__/
+*.pyc
+
+# Systeem en editor
+.DS_Store
+.vscode/*
+.idea/
+*.log
+
+# Geheimen en lokale instellingen
+.env
+.env.*
+*.local
+.claude/settings.local.json
+
+# Literatuur (auteursrecht van derden) en oude zip-archieven
+docs/literatuur/*.pdf
+DEPAC_2024/ZIP/

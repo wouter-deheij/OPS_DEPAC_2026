@@ -1,0 +1,297 @@
+{
+ "bron": "RIVM, GDN-kaarten (Grootschalige Depositie Nederland), totale depositie droog + nat, OPS-pro",
+ "eenheid": "mol N/ha/jaar",
+ "geen": 65535,
+ "raster": {
+  "x0": 0.0,
+  "y1": 625000.0,
+  "cel": 1000.0,
+  "breedte": 280,
+  "hoogte": 325
+ },
+ "lagen": {
+  "nhx": {
+   "2011": {
+    "bron": "depo_nhx_2011.asc",
+    "raming": false,
+    "n": 43959,
+    "gem": 1253.9,
+    "p5": 172.0,
+    "p95": 2490.0,
+    "max": 8830.0
+   },
+   "2012": {
+    "bron": "depo_nhx_2012.asc",
+    "raming": false,
+    "n": 43959,
+    "gem": 1044.3,
+    "p5": 200.0,
+    "p95": 2010.0,
+    "max": 5400.0
+   },
+   "2013": {
+    "bron": "depo_nhx_2013.asc",
+    "raming": false,
+    "n": 43959,
+    "gem": 994.5,
+    "p5": 179.4,
+    "p95": 1884.0,
+    "max": 5372.0
+   },
+   "2014": {
+    "bron": "depo_nhx_2014.asc",
+    "raming": false,
+    "n": 43959,
+    "gem": 1071.1,
+    "p5": 258.6,
+    "p95": 1850.0,
+    "max": 3819.0
+   },
+   "2015": {
+    "bron": "depo_nhx_2015.asc",
+    "raming": false,
+    "n": 43959,
+    "gem": 938.8,
+    "p5": 253.7,
+    "p95": 1601.0,
+    "max": 5051.0
+   },
+   "2016": {
+    "bron": "depo_nhx_2016.asc",
+    "raming": false,
+    "n": 43959,
+    "gem": 927.7,
+    "p5": 198.3,
+    "p95": 1643.1,
+    "max": 4721.0
+   },
+   "2017": {
+    "bron": "depo_nhx_2017.asc",
+    "raming": false,
+    "n": 43959,
+    "gem": 976.5,
+    "p5": 232.4,
+    "p95": 1724.0,
+    "max": 3798.0
+   },
+   "2018": {
+    "bron": "depo_nhx_2018.asc",
+    "raming": false,
+    "n": 43959,
+    "gem": 1088.7,
+    "p5": 233.5,
+    "p95": 1911.0,
+    "max": 4233.0
+   },
+   "2019": {
+    "bron": "depo_nhx_2019.asc",
+    "raming": false,
+    "n": 43959,
+    "gem": 978.4,
+    "p5": 326.4,
+    "p95": 1615.0,
+    "max": 3640.0
+   },
+   "2020": {
+    "bron": "depo_nhx_2020.asc",
+    "raming": false,
+    "n": 43959,
+    "gem": 991.4,
+    "p5": 297.0,
+    "p95": 1663.0,
+    "max": 4454.0
+   },
+   "2021": {
+    "bron": "depo_nhx_2021.asc",
+    "raming": false,
+    "n": 43959,
+    "gem": 1017.7,
+    "p5": 347.1,
+    "p95": 1750.0,
+    "max": 6156.0
+   },
+   "2022": {
+    "bron": "depo_nhx_2022.asc",
+    "raming": false,
+    "n": 43959,
+    "gem": 912.9,
+    "p5": 328.4,
+    "p95": 1523.0,
+    "max": 4754.0
+   },
+   "2023": {
+    "bron": "depo_NHx_2023.asc",
+    "raming": false,
+    "n": 43959,
+    "gem": 910.9,
+    "p5": 331.0,
+    "p95": 1497.0,
+    "max": 4405.0
+   },
+   "2024": {
+    "bron": "depo_NHx_2024.asc",
+    "raming": false,
+    "n": 43959,
+    "gem": 900.2,
+    "p5": 273.4,
+    "p95": 1488.0,
+    "max": 6004.0
+   },
+   "2025": {
+    "bron": "depo_NHx_ERL25_2025_2502.asc",
+    "raming": true,
+    "n": 43959,
+    "gem": 902.9,
+    "p5": 269.5,
+    "p95": 1521.0,
+    "max": 5969.0
+   },
+   "2030": {
+    "bron": "depo_NHx_ERL25_2030_2502.asc",
+    "raming": true,
+    "n": 43959,
+    "gem": 802.6,
+    "p5": 250.9,
+    "p95": 1338.0,
+    "max": 5590.0
+   }
+  },
+  "noy": {
+   "2011": {
+    "bron": "depo_noy_2011.asc",
+    "raming": false,
+    "n": 43959,
+    "gem": 532.9,
+    "p5": 312.0,
+    "p95": 741.0,
+    "max": 1300.0
+   },
+   "2012": {
+    "bron": "depo_noy_2012.asc",
+    "raming": false,
+    "n": 43959,
+    "gem": 560.8,
+    "p5": 338.0,
+    "p95": 764.0,
+    "max": 1440.0
+   },
+   "2013": {
+    "bron": "depo_noy_2013.asc",
+    "raming": false,
+    "n": 43959,
+    "gem": 462.1,
+    "p5": 282.5,
+    "p95": 670.0,
+    "max": 1077.0
+   },
+   "2014": {
+    "bron": "depo_noy_2014.asc",
+    "raming": false,
+    "n": 43959,
+    "gem": 495.5,
+    "p5": 323.7,
+    "p95": 704.6,
+    "max": 1170.0
+   },
+   "2015": {
+    "bron": "depo_noy_2015.asc",
+    "raming": false,
+    "n": 43959,
+    "gem": 478.0,
+    "p5": 302.7,
+    "p95": 681.7,
+    "max": 1725.0
+   },
+   "2017": {
+    "bron": "depo_noy_2017.asc",
+    "raming": false,
+    "n": 43959,
+    "gem": 493.8,
+    "p5": 311.1,
+    "p95": 703.1,
+    "max": 1215.0
+   },
+   "2018": {
+    "bron": "depo_noy_2018.asc",
+    "raming": false,
+    "n": 43959,
+    "gem": 435.2,
+    "p5": 267.0,
+    "p95": 628.8,
+    "max": 1217.0
+   },
+   "2019": {
+    "bron": "depo_noy_2019.asc",
+    "raming": false,
+    "n": 43959,
+    "gem": 355.1,
+    "p5": 201.7,
+    "p95": 537.4,
+    "max": 988.3
+   },
+   "2020": {
+    "bron": "depo_noy_2020.asc",
+    "raming": false,
+    "n": 43959,
+    "gem": 336.6,
+    "p5": 186.6,
+    "p95": 491.4,
+    "max": 914.5
+   },
+   "2021": {
+    "bron": "depo_noy_2021.asc",
+    "raming": false,
+    "n": 43959,
+    "gem": 360.7,
+    "p5": 193.2,
+    "p95": 535.8,
+    "max": 768.5
+   },
+   "2022": {
+    "bron": "depo_noy_2022.asc",
+    "raming": false,
+    "n": 43959,
+    "gem": 333.6,
+    "p5": 176.6,
+    "p95": 494.1,
+    "max": 728.1
+   },
+   "2023": {
+    "bron": "depo_NOy_2023.asc",
+    "raming": false,
+    "n": 43959,
+    "gem": 351.7,
+    "p5": 206.0,
+    "p95": 504.7,
+    "max": 710.9
+   },
+   "2024": {
+    "bron": "depo_NOy_2024.asc",
+    "raming": false,
+    "n": 43959,
+    "gem": 344.4,
+    "p5": 201.6,
+    "p95": 503.3,
+    "max": 738.3
+   },
+   "2025": {
+    "bron": "depo_NOy_ERL25_2025_2502.asc",
+    "raming": true,
+    "n": 43959,
+    "gem": 299.8,
+    "p5": 173.0,
+    "p95": 439.4,
+    "max": 661.6
+   },
+   "2030": {
+    "bron": "depo_NOy_ERL25_2030_2502.asc",
+    "raming": true,
+    "n": 43959,
+    "gem": 241.8,
+    "p5": 140.0,
+    "p95": 351.9,
+    "max": 558.5
+   }
+  }
+ }
+}

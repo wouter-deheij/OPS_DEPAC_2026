@@ -1,0 +1,117 @@
+import math
+import numpy as np
+import matplotlib.pyplot as plt
+import variables_global as varglob
+from GraphTEMPERATURE_NL import average_temperature
+from GraphWINDSPEED import *
+
+# User can choose the scale: 'linear' or 'log'
+scale_type = 'log'  # Change to 'log' if you want a logarithmic scale
+
+# Define a range of wind speeds u in m/sec
+wind_speeds = np.linspace(0.1, 10, 150)
+
+# Example average wind speed and standard deviation (in m/s) - only used to make vertical lines in the graphs.
+# wind_speed_local_average = 5.63
+# wind_speed_local_stdev = 0.69
+wind_speed_local_average = annual_wind_speed_data_average
+wind_speed_local_stdev = annual_wind_speed_data_stdev
+
+
+# functions to calculate relevant parameters to determine Ra and Rb.
+def friction_velocity(U_z, z, d, z0):               # Calculates u* 
+    return (varglob.k * U_z) / math.log((z - d) / z0)        # U_z/u* = 1/k * ln((z-d)/z0) --> in module Mathc log = ln, and log10 = log10
+
+def aerodynamic_resistance(u_star, z, d, z0):       # Calculates Ra
+    return 1 / (varglob.k * u_star) * math.log((z - d) / z0)
+
+def boundary_layer_resistance(u_star):  # Calculates Rb
+    return (varglob.C * varglob.Sc**(2/3)) / u_star
+
+def total_resistance(Ra, Rb, Rc):
+    return Ra + Rb + Rc
+
+def deposition_velocity(R_total):
+    return 1 / R_total * 100                    # Deposition Velocity and convert from m/s to cm/s
+
+
+# Prepare the plots
+fig, axs = plt.subplots(1, 2, figsize=(12, 5))  # Create a 1x2 grid for the first two plots
+
+# Initialize a dictionary to store V_d_values for each environment
+vd_values_all_envs = {}
+
+for env, props in varglob.environments.items():
+    d = props['d']
+    z0 = props['z0']
+    Rc_local = props['Rc']
+    
+    # Calculate u_star, Ra, Rb, R_total, V_d for each wind speed
+    Ra_values = []
+    Rb_values = []
+    V_d_values = []
+    
+    for U_z in wind_speeds:
+        # Ensure the log arguments are positive
+        if varglob.z - d > 0 and (varglob.z - d) / z0 > 1:
+            u_star = friction_velocity(U_z, varglob.z, d, z0)
+            Ra = aerodynamic_resistance(u_star, varglob.z, d, z0)
+            Rb = boundary_layer_resistance(u_star)
+            R_total = total_resistance(Ra, Rb, Rc_local)
+            V_d = deposition_velocity(R_total)
+        else:
+            Ra = Rb = V_d = float('inf')
+        
+        Ra_values.append(Ra)
+        Rb_values.append(Rb)
+        V_d_values.append(V_d)
+    
+    # Store V_d_values in the dictionary for later plotting
+    vd_values_all_envs[env] = V_d_values
+    
+    # Plot the results
+    axs[0].plot(wind_speeds, Ra_values, label=f'{env}')
+    axs[1].plot(wind_speeds, Rb_values, label=f'{env}')
+
+# Add average wind speed and ±1 sigma lines to the first two plots
+for ax in axs:
+    ax.axvline(wind_speed_local_average, color='black', linestyle='--', label='Average Wind Speed')
+    ax.axvline(wind_speed_local_average - wind_speed_local_stdev, color='red', linestyle='--', label='-1 Sigma Wind Speed')
+    ax.axvline(wind_speed_local_average + wind_speed_local_stdev, color='red', linestyle='--', label='+1 Sigma Wind Speed')
+    ax.legend()
+    ax.grid(True)
+
+# Set labels and titles for the first two plots
+axs[0].set_title(f'Aerodynamic Resistance (Ra) vs Wind Speed @ Fixed Rc(lu)')
+axs[0].set_xlabel('Wind Speed (m/s)')
+axs[0].set_ylabel('Ra (s/m)')
+
+axs[1].set_title(f'Boundary Layer Resistance (Rb) vs Wind Speed @ Fixed Rc(lu)')
+axs[1].set_xlabel('Wind Speed (m/s)')
+axs[1].set_ylabel('Rb (s/m)')
+
+# Apply scale type to the first two plots
+if scale_type == 'log':
+    axs[0].set_yscale('log')
+    axs[1].set_yscale('log')
+
+plt.tight_layout()
+plt.show()
+
+# Create a separate figure for the third plot (V_d)
+plt.figure(figsize=(8, 5))
+for env in vd_values_all_envs:
+    plt.plot(wind_speeds, vd_values_all_envs[env], label=f'{env}')
+    
+# Add average wind speed and ±1 sigma lines to the third plot
+plt.axvline(wind_speed_local_average, color='black', linestyle='--', label='Average Wind Speed')
+plt.axvline(wind_speed_local_average - wind_speed_local_stdev, color='red', linestyle='--', label='-1 Sigma Wind Speed')
+plt.axvline(wind_speed_local_average + wind_speed_local_stdev, color='red', linestyle='--', label='+1 Sigma Wind Speed')
+
+plt.title(f'Deposition Velocity (Vd) vs Wind Speed @ Fixed Rc(lu)')
+plt.xlabel('Wind Speed (m/s)')
+plt.ylabel('Deposition Velocity (cm/s)')
+plt.grid(True)
+plt.legend()
+
+plt.show()
